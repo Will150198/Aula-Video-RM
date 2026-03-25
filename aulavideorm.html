@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <video id="video" controls>
+        <source src="v1.mp4">
+    </video><br><br>
+
+    <button onclick="informacoes()">Ver informações</button> <i>No console</i><br><Br>
+    <button onclick="redimensionarVideo(640, 360)">Redimensionar</button>
+    <button onclick="atributos()">Atributos </button>
+    <p id="mostraratributos"></p>
+
+    <h1>Alterar Poster</h1>
+    <button onclick="poster1()">Poster 1</button>
+    <button onclick="poster2()">Poster 2</button>
+
+
+    <script>
+        const video = document.getElementById('video');
+        function informacoes() {
+            console.log("Largura real do vídeo:", video.videoWidth);
+            console.log("Altura real do vídeo:", video.videoHeight);
+
+            console.log("Pode reproduzir MP4?", video.canPlayType('video/mp4'));
+            console.log("Pode reproduzir OGG?", video.canPlayType('video/ogg'));
+        }
+
+        function redimensionarVideo(largura, altura) {
+        video.width = largura;
+        video.height = altura;
+        }
+
+        function atributos() {
+            texto = "currentSrc, controls, autoplay, loop, poster, id, width, height"
+            document.getElementById("mostraratributos").innerText = texto
+        }
+
+        function poster1() {
+            video.poster = 'logo-if JPG.jpg';
+        }
+        function poster2() {
+            video.poster = 'logo-utu JPG.jpg';
+        }
+
+        video.onpause = function() {
+        alert("O vídeo foi pausado!");
+        };
+        video.onended = function() {
+            alert("O vídeo terminou!");
+        };
+
+        var track = video.addTextTrack("subtitles", "Português", "pt");
+        track.mode = "showing";
+
+         track.addCue(new VTTCue(0, 5, "Primeira parte legenda"));
+        track.addCue(new VTTCue(5, 10, "Segunda parte legenda"));
+        track.addCue(new VTTCue(10, 15, "Terceira parte legenda"));
+    </script>
+</body>
+</html>
